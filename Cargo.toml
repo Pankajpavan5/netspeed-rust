@@ -1,0 +1,26 @@
+[package]
+name = "netspeed"
+version = "1.10.0"
+edition = "2021"
+rust-version = "1.81"
+description = "Rust port of the NetSpeed Indicator network speed and daily-usage formatting logic"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.22"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Java-defined formatting uses f32 casts and truncating conversions on purpose.
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+
+[profile.release]
+lto = true
+strip = true
